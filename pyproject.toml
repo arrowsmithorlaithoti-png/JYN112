@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "film-asset-analyzer"
+# 与 plugin.version.json 保持一致的唯一版本来源
+version = "1.6.0"
+description = "从影视剧本中拆解并管理 AI 制作所需全部视觉资产的本地 MCP 工具插件"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.0.0,<2.0.0",
+  "pydantic>=2.0.0,<3.0.0",
+  "python-docx>=1.1.0,<2.0.0",
+  "PyMuPDF>=1.24.0,<2.0.0",
+  "openpyxl>=3.1.0,<4.0.0",
+  "jsonschema>=4.0.0,<5.0.0",
+  "Pillow>=10.0.0,<14.0.0",
+]
+
+# 统一控制台入口：安装后可从任意工作目录调用，不再要求手工设置 PYTHONPATH
+[project.scripts]
+film-asset-analyzer = "film_asset_analyzer.standalone:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,21 @@
+{
+  "name": "film-asset-analyzer",
+  "display_name_zh": "AI影视资产拆解助手",
+  "plugin_version": "1.6.0",
+  "stage": "stage-6",
+  "schema_version": 1,
+  "mcp_transport": "stdio",
+  "python_requires": ">=3.10",
+  "released": "2026-12-15",
+  "changelog": [
+    {"version": "1.0.0", "stage": "stage-1~4", "summary": "架构设计、规则体系、核心程序、专业 Excel 导出"},
+    {"version": "1.5.0", "stage": "stage-5", "summary": "标准化 MCP、独立启动入口、统一分析入口、任务状态机、三种分析模式、跨客户端适配、诊断工具"},
+    {"version": "1.6.0", "stage": "stage-6", "summary": "发布打包：可上传插件包、首次运行自动安装依赖、发布校验清单与上传指南"}
+  ],
+  "compatibility": {
+    "mcp_protocol": "2025-06-18 / 2025-11-25 (由官方 SDK 协商)",
+    "python_sdk": "mcp>=1.0.0,<2.0.0",
+    "transports": {"stdio": "supported", "streamable-http": "reserved"}
+  },
+  "notes": "本文件为插件版本管理唯一来源；升级时 user data 目录不受影响。"
+}
